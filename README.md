@@ -7,6 +7,7 @@ Service, FAQPage, Article, Dataset and the usual supporting types, in plain
 words.
 
 **Use it:** https://arc-affiliates.github.io/localbusiness-schema-validator/
+Also on the ARC Affiliates website: https://arcaffiliates.com/tools/schema-validator/
 
 Nothing is uploaded. The page loads one file, its own rules, and checks what
 you paste on your own computer.
