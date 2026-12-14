@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LocalBusiness JSON-LD schema validator (free, runs in your browser) | ARC Affiliates</title>
+<meta name="description" content="Paste a page's HTML or one or more JSON-LD blocks. The validator finds every schema object, checks it against the properties Google documents as requi">
+<link rel="canonical" href="https://arc-affiliates.github.io/localbusiness-schema-validator/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
+<style>:root{--navy:#0B1F3F;--navy-dk:#071430;--navy-ink:#040C1E;--navy-md:#15315F;--navy-lt:#E8EEF8;--navy-soft:#1E3A6B;--gold:#C9A227;--gold-lt:#EFD58A;--gold-dk:#7A5E14;--gold-wash:#FBF6E7;--gold-line:rgba(201,162,39,.45);--red:#B4202C;--blue:#40C4FE;--blue-lt:#8ADCFF;--blue-dk:#0B73A8;--blue-ink:#075A85;--blue-wash:#EAF7FE;--blue-line:rgba(64,196,254,.45);--g-blue:linear-gradient(100deg,#8ADCFF 0%,#40C4FE 55%,#0FA9E8 100%);--paper:#FBF9F4;--cream:#F4F0E6;--white:#FFFFFF;--ink:#121B2C;--muted:#4D5A72;--faint:#5F6B82;--line:#DFE3EB;--line-dk:rgba(255,255,255,.14);--on-dark:#F4F1EA;--on-dark-muted:#B8C2D6;--serif:"Space Grotesk","Space Grotesk Fallback",system-ui,Arial,sans-serif;--display:var(--serif);--sans:"Inter","Inter Fallback",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--wrap:1180px;--wrap-narrow:820px;--hdr:78px;--r:18px;--r-sm:12px;--shadow:0 30px 70px -30px rgba(4,12,30,.45);--shadow-sm:0 10px 30px -18px rgba(4,12,30,.35);--shadow-gold:0 18px 50px -24px rgba(201,162,39,.55);--ease:cubic-bezier(.2,.7,.2,1);--g-hero:radial-gradient(1200px 600px at 85% -10%,rgba(64,196,254,.22),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(30,58,107,.9),transparent 60%),linear-gradient(170deg,#0D2448 0%,#0B1F3F 45%,#071430 100%);--g-band:radial-gradient(900px 400px at 100% 0%,rgba(64,196,254,.2),transparent 55%),radial-gradient(700px 400px at 0% 100%,rgba(11,115,168,.35),transparent 60%),linear-gradient(135deg,#0B1F3F,#071430);--g-gold:linear-gradient(135deg,#E6C45A 0%,#C9A227 55%,#A8841C 100%);--g-paper:linear-gradient(180deg,var(--white) 0%,var(--paper) 100%)}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;font-size:17px}
+a{color:var(--blue-ink)}code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:var(--navy-lt);padding:1px 5px;border-radius:5px}
+.wrap{max-width:900px;margin:0 auto;padding:0 22px}
+header.top{background:var(--navy);color:#fff;padding:44px 0 36px}header.top h1{font-size:clamp(30px,5vw,44px);line-height:1.1;margin:6px 0 14px}
+.eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-lt)}header.top p{color:var(--on-dark-muted);max-width:700px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.links a{color:#fff;border:1px solid rgba(255,255,255,.3);padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:600}
+main{padding:34px 0 10px}section{margin:0 0 34px}h2{font-size:26px;line-height:1.2;margin:0 0 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:600;border-radius:10px;padding:10px 18px;border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+.btn-gold{background:var(--navy);color:#fff;border-color:var(--navy)}.btn-gold:hover{background:var(--navy-md)}.btn-ghost:hover{background:var(--navy-lt)}.btn-sm{padding:6px 12px;font-size:15px}
+textarea,input,select{font:inherit;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}textarea{font-family:ui-monospace,Consolas,monospace;font-size:14px}
+label{font-weight:600;font-size:15px;display:block;margin:12px 0 6px}.opt{font-weight:400;color:var(--muted)}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;font-size:15px}
+ul.checks li{margin:6px 0}footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:15px}
+
+table.cmp{width:100%;border-collapse:collapse;font-size:16px;min-width:620px}
+table.cmp th,table.cmp td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+table.cmp th{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-dk);font-weight:700;background:var(--cream)}
+table.cmp tr:last-child td{border-bottom:0}
+table.cmp td:first-child{font-weight:600;color:var(--navy);width:28%}
+table.cmp td.arc{background:var(--gold-wash);font-weight:600;color:var(--navy)}
+table.cmp td.them{color:var(--muted)}
+table.cmp tr.group td{background:var(--navy);color:#fff;font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+table.cmp tbody tr:hover td,.table-wrap tbody tr:hover td{background:var(--blue-wash)}
+.tool-box{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-sm);padding:26px 26px 22px}
+.tool-l{display:block;font-weight:700;color:var(--navy);margin:0 0 8px}
+.tool-l .opt{font-weight:400;color:var(--muted);font-size:14px}
+.tool-box textarea,.tool-box input[type=text],.tool-box input[type=url],.tool-box select{width:100%;font:inherit;font-size:15px;border:1.5px solid var(--line);border-radius:10px;padding:11px 13px;background:#fbfcfe;color:var(--ink)}
+.tool-box textarea{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.5;margin-bottom:16px;resize:vertical}
+.tool-box textarea:focus,.tool-box input:focus,.tool-box select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,162,39,.18)}
+.tool-btns{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
+.tool-out:empty{display:none}
+.tool-out{margin-top:20px;border-top:1px solid var(--line);padding-top:20px}
+.tool-nojs{background:var(--gold-wash);border:1px solid var(--gold-line);border-radius:10px;padding:12px 14px}
+.tool-cards .card{padding:28px}
+.tool-ct{font-size:24px;margin:6px 0 10px}
+.sv-sum{font-size:16px}
+.sv-msg,.sv-issues li,.sv-ok{font-size:15px}
+.sv-issues{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
+.sv-issues li,.sv-msg{padding:8px 12px;border-radius:8px;border-left:4px solid}
+.sv-issues li.error,.sv-msg.error{background:#fdecec;border-color:#b42318;color:#5c1410}
+.sv-issues li.warning{background:#fff6e0;border-color:#a36a00;color:#4d3300}
+.sv-issues li.note{background:#eef3fb;border-color:#5b6b85;color:#1f2a3d}
+.sv-issues b,.sv-msg b,.sv-ok b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:12px;margin-right:4px;border:1.5px solid currentColor}
+.sv-ok{color:#0b5d3b}
+.sv-card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:14px}
+.sv-card h3{font-size:18px;margin-bottom:6px}
+.sv-name{font-weight:500;color:var(--muted)}
+.sv-card details{margin:10px 0}
+.sv-card summary{cursor:pointer;font-weight:600;color:var(--navy)}
+.sv-tree{list-style:none;margin:4px 0 4px 14px;padding-left:10px;border-left:1px solid var(--line);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-word}
+.sv-k{color:var(--navy);font-weight:600}
+.sv-v{color:#5b3b00}
+.nap-block{border:1px solid var(--line);border-radius:12px;padding:14px 16px 16px;margin:0 0 14px}
+.nap-block legend{font-weight:700;color:var(--navy);padding:0 6px}
+.nap-ref{background:var(--gold-wash);border-color:var(--gold-line)}
+.nap-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 12px}
+.nap-grid label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:4px}
+.nap-top{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:10px}
+.nap-top label{font-size:13px;font-weight:600;color:var(--muted);flex:1;max-width:320px}
+.nap-remove{background:none;border:0;color:var(--navy);text-decoration:underline;cursor:pointer;font:inherit;font-size:14px}
+.nap-pastebox{margin:0 0 12px}
+.nap-pastebox summary{cursor:pointer;font-size:14px;color:var(--navy);font-weight:600;margin-bottom:8px}
+.nap-score{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}
+.nap-score b{font:700 44px/1 var(--display,var(--sans))}
+.nap-b-consistent b{color:#0b5d3b}
+.nap-b-format b{color:#7a5300}
+.nap-b-mismatch b{color:#b42318}
+.nap-table{min-width:640px;font-size:14px}
+.nap-table th[scope=row]{color:var(--navy);font-weight:700;white-space:nowrap}
+.nap-table td{min-width:120px}
+.nap-raw{display:block;color:var(--ink)}
+.nap-st{display:block;font-size:12.5px;font-weight:700;margin-top:4px}
+.nap-match .nap-st{color:#0b5d3b}
+.nap-format{background:#fff6e0}
+.nap-format .nap-st{color:#7a5300}
+.nap-mismatch{background:#fdecec}
+.nap-mismatch .nap-st{color:#b42318}
+.nap-missing .nap-st{color:var(--muted)}
+.nap-list{display:grid;gap:8px;margin:10px 0 0;padding-left:20px}
+.nap-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.nap-msg{font-size:15px}
+@media (max-width:860px){.nap-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.tool-box{padding:18px 16px}.tool-btns .btn{flex:1 1 auto}}</style>
+<script src="schema-validator.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<div class="eyebrow">Free tool · runs entirely in your browser</div>
+<h1>LocalBusiness JSON-LD schema validator</h1>
+<p>Paste a page's HTML or one or more JSON-LD blocks. The validator finds every schema object, checks it against the properties Google documents as required and recommended for LocalBusiness and its subtypes, Service, FAQPage, Article, Dataset and the usual supporting types, and tells you what to fix in plain words.</p>
+<div class="links"><a href="https://github.com/ARC-Affiliates/localbusiness-schema-validator">View on GitHub</a><a href="https://arcaffiliates.com/">Built by ARC Affiliates</a></div>
+</div></header>
+<main><div class="wrap">
+<section id="tool"><div class="tool-box" id="sv">
+      <noscript><p class="tool-nojs"><strong>This tool needs JavaScript.</strong> It runs entirely in your browser and sends nothing anywhere; turn JavaScript on to use it.</p></noscript>
+      <label class="tool-l" for="sv-input">Paste the page's HTML or a JSON-LD block</label>
+      <textarea id="sv-input" rows="12" spellcheck="false" autocomplete="off" placeholder="&lt;script type=&quot;application/ld+json&quot;&gt;{ &quot;@context&quot;: &quot;https://schema.org&quot;, &quot;@type&quot;: &quot;Plumber&quot;, ... }&lt;/script&gt;"></textarea>
+      <label class="tool-l" for="sv-url">Page URL <span class="opt">(optional, for url and @id checks; nothing is fetched)</span></label>
+      <input id="sv-url" type="url" inputmode="url" autocomplete="off" placeholder="https://yourbusiness.com/">
+      <div class="tool-btns"><button type="button" class="btn btn-gold" id="sv-run">Validate</button><button type="button" class="btn btn-ghost" id="sv-example">Load example</button><button type="button" class="btn btn-ghost" id="sv-clear">Clear</button></div>
+      <div id="sv-out" class="tool-out" aria-live="polite"></div>
+    </div></section>
+<section><h2>What it checks</h2><ul class="checks"><li>Reads every <code>&lt;script type="application/ld+json"&gt;</code> block in pasted HTML, or raw JSON-LD, and expands <code>@graph</code> arrays.</li><li>Errors are properties Google documents as required; warnings are recommended properties; notes are good practice.</li><li>Checks addresses, E.164 phone numbers, geo ranges, opening hours, sameAs profile links, dates, duplicate @ids and different phone numbers inside the same page.</li><li>Flags self-serving review stars and types that do not exist on schema.org (PestControl, Roofer and LawnCare are common ones).</li></ul>
+<h2>What it does not do</h2><ul class="checks"><li>It does not fetch URLs or render JavaScript-injected schema: paste the final HTML.</li><li>It is not Google's Rich Results Test; it checks structure and documented requirements, not eligibility for a rich result.</li><li>It does not store anything. Reload the page and it is gone.</li></ul></section>
+<section><h2>Common questions</h2><details><summary>Does this upload my code?</summary><p>No. Everything runs in your browser. The only file the page loads is its own list of rules; what you paste never leaves your computer.</p></details><details><summary>Which schema types does it check?</summary><p>LocalBusiness and its subtypes (Plumber, RoofingContractor, HVACBusiness, Electrician, Dentist, AutoRepair and the rest), Service, FAQPage, Article and its variants, Dataset, Organization, WebSite, BreadcrumbList and Person. Other types get the general checks only.</p></details><details><summary>Why does it flag my star ratings?</summary><p>Google does not show review stars for reviews a business publishes about itself, so aggregateRating on your own LocalBusiness markup rarely does anything.</p></details></section>
+<section><h2>Why this exists</h2><p>ARC Affiliates builds websites for local businesses as static HTML from a generator, with a JSON-LD graph on every page. A missing address field, a phone number in the wrong format or a schema type that does not exist quietly costs a page its structured data. These are the checks we run on our own builds, packaged as a page anyone can use.</p></section>
+</div></main>
+<footer><div class="wrap">LocalBusiness JSON-LD schema validator is maintained by <a href="https://arcaffiliates.com/">ARC Affiliates</a>, a web development and local SEO company in Middleton, FL that builds <a href="https://arcaffiliates.com/web-design/">websites for local businesses</a>. Source and issues on <a href="https://github.com/ARC-Affiliates/localbusiness-schema-validator">GitHub</a>. MIT License.</div></footer>
+</body>
+</html>

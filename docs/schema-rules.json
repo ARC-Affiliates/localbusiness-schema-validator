@@ -1,0 +1,36 @@
+{
+  "_about": "Rules for /tools/schema-validator/. errors = Google documents the property as required; warnings = recommended; notes = good practice. Edit here; the script reads this file.",
+  "localbusiness_subtypes": ["LocalBusiness", "AnimalShelter", "ArchiveOrganization", "AutomotiveBusiness", "AutoBodyShop", "AutoDealer", "AutoPartsStore", "AutoRental", "AutoRepair", "AutoWash", "GasStation", "MotorcycleDealer", "MotorcycleRepair", "ChildCare", "Dentist", "DryCleaningOrLaundry", "EmergencyService", "FireStation", "Hospital", "PoliceStation", "EmploymentAgency", "EntertainmentBusiness", "FinancialService", "AccountingService", "AutomatedTeller", "BankOrCreditUnion", "InsuranceAgency", "FoodEstablishment", "Bakery", "BarOrPub", "Brewery", "CafeOrCoffeeShop", "FastFoodRestaurant", "IceCreamShop", "Restaurant", "Winery", "GovernmentOffice", "HealthAndBeautyBusiness", "BeautySalon", "DaySpa", "HairSalon", "HealthClub", "NailSalon", "TattooParlor", "HomeAndConstructionBusiness", "Electrician", "GeneralContractor", "HVACBusiness", "HousePainter", "Locksmith", "MovingCompany", "Plumber", "RoofingContractor", "InternetCafe", "LegalService", "Attorney", "Notary", "Library", "LodgingBusiness", "Hotel", "Motel", "BedAndBreakfast", "MedicalBusiness", "MedicalClinic", "Optician", "Pharmacy", "Physician", "MedicalOrganization", "ProfessionalService", "RadioStation", "RealEstateAgent", "RecyclingCenter", "SelfStorage", "ShoppingCenter", "SportsActivityLocation", "Store", "HomeGoodsStore", "HardwareStore", "GardenStore", "TelevisionStation", "TouristInformationCenter", "TravelAgency", "VeterinaryCare"],
+  "not_types": {
+    "PestControl": "PestControl is not a schema.org type; use LocalBusiness or HomeAndConstructionBusiness with a description.",
+    "Roofer": "Roofer is not a schema.org type; use RoofingContractor.",
+    "LawnCare": "LawnCare is not a schema.org type; use LocalBusiness or HomeAndConstructionBusiness with a description.",
+    "LandscapingBusiness": "LandscapingBusiness is not a schema.org type; use HomeAndConstructionBusiness or LocalBusiness with a description.",
+    "HVAC": "HVAC is not a schema.org type; use HVACBusiness.",
+    "Contractor": "Contractor is not a schema.org type; use GeneralContractor or HomeAndConstructionBusiness.",
+    "AutoRepairShop": "AutoRepairShop is not a schema.org type; use AutoRepair.",
+    "DentalClinic": "DentalClinic is not a schema.org type; use Dentist.",
+    "Spa": "Spa is not a schema.org type; use DaySpa or HealthAndBeautyBusiness."
+  },
+  "types": {
+    "LocalBusiness": {
+      "required": ["name", "address"],
+      "recommended": ["telephone", "url", "image", "geo", "openingHoursSpecification", "priceRange", "sameAs", "areaServed", "@id"]
+    },
+    "Service": {"required": ["name", "provider"], "recommended": ["areaServed", "serviceType", "description", "url"]},
+    "FAQPage": {"required": ["mainEntity"], "recommended": []},
+    "Article": {"required": ["headline"], "recommended": ["datePublished", "dateModified", "author", "image", "publisher"]},
+    "BlogPosting": {"same_as": "Article"},
+    "NewsArticle": {"same_as": "Article"},
+    "ScholarlyArticle": {"same_as": "Article"},
+    "Dataset": {"required": ["name", "description"], "recommended": ["license", "creator", "distribution", "temporalCoverage", "spatialCoverage", "variableMeasured", "keywords", "isAccessibleForFree"]},
+    "Organization": {"required": ["name", "url"], "recommended": ["logo", "sameAs", "contactPoint"]},
+    "WebSite": {"required": ["name", "url"], "recommended": ["publisher"]},
+    "BreadcrumbList": {"required": ["itemListElement"], "recommended": []},
+    "Person": {"required": ["name"], "recommended": ["url", "jobTitle", "sameAs"]}
+  },
+  "address_fields": ["streetAddress", "addressLocality", "addressRegion", "postalCode", "addressCountry"],
+  "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday", "PublicHolidays"],
+  "faq_allowed_tags": ["a", "b", "strong", "i", "em", "br", "p", "ul", "ol", "li", "h2", "h3", "h4", "h5", "h6", "div"],
+  "search_url_patterns": ["google.com/search", "bing.com/search", "facebook.com/search", "yelp.com/search", "/search?", "maps.google.com/?q=", "google.com/maps/search"]
+}
